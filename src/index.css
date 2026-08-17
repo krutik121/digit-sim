@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* ── Enable class-based dark mode for Tailwind v4 ─────────
+   Add 'dark' class to <html> to activate dark: variants.   */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   CSS VARIABLES — LCD / typography (theme-independent)
+   ========================================================= */
+:root {
+  --lcd-ink:      #39ff7a;
+  --lcd-ink-dim:  #0e2c18;
+  --lcd-ink-glow: rgba(57,255,122,0.65);
+  --lcd-grid:     rgba(57,255,122,0.04);
+  --lcd-bezel1:   #0a0a0e;
+  --lcd-bezel2:   #111118;
+  --f-digital:    'Orbitron', monospace;
+  --f-mono:       'Share Tech Mono', monospace;
+  --f-ui:         'Exo 2', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--f-ui);
+  min-height: 100vh;
+}
+
+/* =========================================================
+   2-COLUMN MAIN GRID
+   ========================================================= */
+.main-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.75rem;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .main-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   ENGRAVED LABELS — dual-theme text + text-shadow
+   ========================================================= */
+.engrave-title {
+  font-family: var(--f-ui);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: #8c97ab;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.72), 0 -1px 0 rgba(0,0,0,0.07);
+}
+.dark .engrave-title {
+  color: #9ca3af;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.65), 0 -1px 0 rgba(255,255,255,0.06);
+}
+.engrave-sm {
+  font-family: var(--f-ui);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.58rem;
+  color: #9aa4b6;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.65), 0 -1px 0 rgba(0,0,0,0.06);
+}
+.dark .engrave-sm {
+  color: #6b7280;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.55), 0 -1px 0 rgba(255,255,255,0.04);
+}
+
+/* =========================================================
+   CORNER SCREWS
+   ========================================================= */
+.screw {
+  position: absolute;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+}
+.screw::before, .screw::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 55%; height: 1.5px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.2), rgba(255,255,255,0.55), rgba(0,0,0,0.2));
+  border-radius: 1px;
+}
+.dark .screw::before, .dark .screw::after {
+  background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(255,255,255,0.12), rgba(0,0,0,0.6));
+}
+.screw::before { transform: translate(-50%,-50%) rotate(45deg); }
+.screw::after  { transform: translate(-50%,-50%) rotate(-45deg); }
+.screw-tl { top: 16px; left: 16px; }
+.screw-tr { top: 16px; right: 16px; }
+.screw-bl { bottom: 16px; left: 16px; }
+.screw-br { bottom: 16px; right: 16px; }
+
+/* =========================================================
+   STATUS LEDs
+   ========================================================= */
+.s-led {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  position: relative; flex-shrink: 0;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.35), inset 0 -1px 1px rgba(255,255,255,0.2);
+}
+.s-led::after {
+  content: '';
+  position: absolute; top: 2px; left: 3px;
+  width: 4px; height: 3px; border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+}
+.s-led.green {
+  background: radial-gradient(circle at 35% 30%, #86efac, #16a34a);
+  box-shadow: 0 0 8px rgba(22,163,74,0.85), 0 0 16px rgba(22,163,74,0.35);
+  animation: blink-green 2s ease-in-out infinite;
+}
+.s-led.amber {
+  background: radial-gradient(circle at 35% 30%, #fde68a, #d97706);
+  box-shadow: 0 0 8px rgba(217,119,6,0.85), 0 0 16px rgba(217,119,6,0.35);
+  animation: blink-amber 1.4s ease-in-out infinite;
+}
+.s-led.off {
+  background: radial-gradient(circle at 35% 30%, #c0c8d4, #96a0b0);
+}
+.dark .s-led.off {
+  background: radial-gradient(circle at 35% 30%, #2a2a32, #1a1a22);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+}
+@keyframes blink-green {
+  0%,100% { box-shadow: 0 0 8px rgba(22,163,74,0.85), 0 0 16px rgba(22,163,74,0.35); }
+  50%      { box-shadow: 0 0 14px rgba(22,163,74,1),   0 0 28px rgba(22,163,74,0.55); }
+}
+@keyframes blink-amber {
+  0%,100% { box-shadow: 0 0 8px rgba(217,119,6,0.85); }
+  50%      { box-shadow: 0 0 16px rgba(217,119,6,1), 0 0 28px rgba(217,119,6,0.5); }
+}
+
+/* =========================================================
+   VENT SLOTS
+   ========================================================= */
+.vents { display: flex; gap: 3px; align-items: center; }
+.vent  {
+  width: 2px; height: 18px; border-radius: 1px;
+  box-shadow: inset 1px 0 3px rgba(0,0,0,0.28), inset -1px 0 1px rgba(255,255,255,0.42);
+}
+.dark .vent {
+  box-shadow: inset 1px 0 3px rgba(0,0,0,0.65), inset -1px 0 1px rgba(255,255,255,0.06);
+}
+
+/* =========================================================
+   LCD SCREEN — always dark
+   ========================================================= */
+.lcd {
+  background: #0a0f1c;
+  border-radius: 10px; position: relative; overflow: hidden;
+  box-shadow:
+    0 0 0 5px #0a0a0e, 0 0 0 9px #111118, 0 0 0 11px #0a0a0e,
+    inset 0 3px 14px rgba(0,0,0,0.98),
+    inset 0 0 50px rgba(0,0,0,0.65),
+    6px 6px 24px rgba(0,0,0,0.5);
+}
+.lcd-grid {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image:
+    linear-gradient(var(--lcd-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lcd-grid) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+.lcd-scan {
+  position: absolute; left: 0; right: 0; height: 2px; top: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(57,255,122,0.09) 40%, rgba(57,255,122,0.09) 60%, transparent 100%);
+  pointer-events: none; z-index: 3;
+  animation: roll-scan 5s linear infinite;
+}
+.lcd-glare {
+  position: absolute; top: 0; left: 0; right: 0; height: 38%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.032) 0%, transparent 100%);
+  pointer-events: none; z-index: 4;
+  border-radius: 10px 10px 60% 60% / 10px 10px 40% 40%;
+}
+.lcd-vignette {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.65) 100%);
+}
+
+/* =========================================================
+   PIXEL MATRIX — always dark
+   ========================================================= */
+.px-matrix {
+  background: #0a0f1c; border-radius: 7px; overflow: hidden; position: relative;
+  box-shadow:
+    0 0 0 3px #0a0a0e, 0 0 0 5px #111118,
+    inset 0 3px 12px rgba(0,0,0,1), inset 0 0 24px rgba(0,0,0,0.7);
+}
+.px-matrix-grid {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image:
+    linear-gradient(rgba(57,255,122,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57,255,122,0.04) 1px, transparent 1px);
+  background-size: calc(100%/28) calc(100%/28);
+}
+
+/* =========================================================
+   DRAWING CANVAS
+   ========================================================= */
+.draw-canvas {
+  display: block; cursor: crosshair;
+  touch-action: none; image-rendering: pixelated;
+  position: relative; z-index: 0;
+}
+
+/* =========================================================
+   LED BAR SEGMENTS — dual-theme trough
+   ========================================================= */
+.led-trough {
+  border-radius: 10px; padding: 3px 5px; overflow: hidden; flex: 1;
+  /* light mode inset */
+  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+}
+.dark .led-trough {
+  box-shadow: inset 8px 8px 16px #151519, inset -8px -8px 16px #27272f;
+}
+.led-track { height: 100%; display: flex; gap: 1.5px; align-items: center; }
+.led-cell {
+  flex: 1; border-radius: 2.5px; height: 11px;
+  transition: background 0.15s, box-shadow 0.15s;
+  background: rgba(0,0,0,0.12);
+}
+.dark .led-cell { background: rgba(0,0,0,0.38); }
+.led-cell.lit  { box-shadow: 0 0 5px currentColor, 0 0 2px rgba(255,255,255,0.25); }
+
+.led-digit-label {
+  font-family: var(--f-digital); font-size: 0.62rem;
+  width: 14px; text-align: right; flex-shrink: 0;
+  transition: color 0.25s, text-shadow 0.25s;
+}
+.led-pct-label {
+  font-family: var(--f-mono); font-size: 0.6rem;
+  width: 40px; text-align: right; flex-shrink: 0;
+  transition: color 0.25s;
+}
+
+/* =========================================================
+   DIGITAL READOUT — always dark
+   ========================================================= */
+.readout {
+  background: #0a0f1c; border-radius: 14px;
+  position: relative; overflow: hidden;
+  box-shadow:
+    0 0 0 3px #0a0a0e, 0 0 0 5px #111118,
+    inset 0 4px 14px rgba(0,0,0,0.98), inset 0 0 36px rgba(0,0,0,0.55);
+}
+.readout::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 28%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+  border-radius: 14px 14px 60% 60% / 14px 14px 36% 36%;
+  pointer-events: none; z-index: 2;
+}
+.readout-grid {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image:
+    linear-gradient(var(--lcd-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lcd-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.dig-num {
+  font-family: var(--f-digital); font-weight: 900;
+  color: var(--lcd-ink);
+  text-shadow:
+    0 0 10px var(--lcd-ink-glow),
+    0 0 28px rgba(57,255,122,0.28),
+    0 0 56px rgba(57,255,122,0.1);
+  line-height: 1; position: relative; z-index: 3;
+}
+.dig-num.ghost {
+  color: var(--lcd-ink-dim); text-shadow: none;
+  position: absolute; pointer-events: none; user-select: none; opacity: 0.12;
+}
+.dig-sub {
+  font-family: var(--f-mono); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  position: relative; z-index: 3;
+}
+
+/* =========================================================
+   THEME TOGGLE BUTTON ICON TINTS
+   ========================================================= */
+.theme-btn-icon { transition: color 0.3s; }
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes roll-scan {
+  0%   { top: -2px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes lcd-flicker {
+  0%,88%,90%,92%,100% { opacity: 1; }
+  89% { opacity: 0.80; }
+  91% { opacity: 0.93; }
+}
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.75); }
+  55%  { transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.lcd-flicker { animation: lcd-flicker 10s ease-in-out infinite; }
+.pop-in      { animation: pop-in 0.38s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(163,177,198,0.45); border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb { background: rgba(60,60,80,0.65); }
